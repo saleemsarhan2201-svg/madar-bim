@@ -5,7 +5,9 @@
   },
   "devDependencies": {
     "@node-projects/acad-ts": "3.10.0",
-    "esbuild": "0.28.2"
+    "esbuild": "0.28.2",
+    "electron": "38.8.6",
+    "electron-builder": "26.18.0"
   },
   "scripts": {
     "dev": "python scripts/preview.py",
@@ -13,7 +15,50 @@
     "lang": "python3 scripts/build-lang.py",
     "dist": "python3 scripts/build-dist.py",
     "build": "python3 scripts/build-lang.py && python3 scripts/build-dist.py",
-    "check": "node scripts/run-checks.mjs"
+    "check": "node scripts/run-checks.mjs",
+    "desktop:build": "electron-builder --win nsis --x64 --publish never"
   },
-  "type": "module"
+  "type": "module",
+  "name": "madar-bim",
+  "version": "1.86.0",
+  "private": true,
+  "main": "desktop/main.cjs",
+  "description": "Madar BIM structural modeling desktop application",
+  "build": {
+    "appId": "com.mercelift.madarbim",
+    "productName": "Madar BIM",
+    "asar": true,
+    "directories": {
+      "output": "desktop-release"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "package.json"
+    ],
+    "extraResources": [
+      {
+        "from": "client",
+        "to": "client",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "Madar-BIM-Setup-${version}.${ext}"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true
+    }
+  }
 }

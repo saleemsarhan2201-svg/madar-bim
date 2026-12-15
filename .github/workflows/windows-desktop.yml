@@ -1,0 +1,31 @@
+name: Windows desktop installer
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'client/**'
+      - 'desktop/**'
+      - 'package.json'
+      - 'package-lock.json'
+      - '.github/workflows/windows-desktop.yml'
+  workflow_dispatch:
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - run: npm run check
+      - run: npm run desktop:build
+      - uses: actions/upload-artifact@v4
+        with:
+          name: madar-bim-windows-installer
+          path: desktop-release/*.exe
+          if-no-files-found: error
