@@ -1,0 +1,19 @@
+{
+  "dependencies": {
+    "three": "0.160.0",
+    "web-ifc": "0.0.68"
+  },
+  "devDependencies": {
+    "@node-projects/acad-ts": "3.10.0",
+    "esbuild": "0.28.2"
+  },
+  "scripts": {
+    "dev": "python scripts/preview.py",
+    "build:cad": "esbuild scripts/cad-worker.mjs --keep-names --bundle --minify --platform=browser --outfile=client/dwg-convert.js",
+    "lang": "python3 scripts/build-lang.py",
+    "dist": "python3 scripts/build-dist.py",
+    "build": "python3 scripts/build-lang.py && python3 scripts/build-dist.py",
+    "check": "node scripts/run-checks.mjs"
+  },
+  "type": "module"
+}
